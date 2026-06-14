@@ -6,7 +6,7 @@ const { pagination, formatDate, formatDateTime, getStatusText } = require('../ut
 
 const router = express.Router();
 
-router.get('/export', authenticateToken, requireRole('admin', 'manager', 'finance'), async (req, res) => {
+router.get('/export', authenticateToken, requireRole('admin', 'finance'), async (req, res) => {
   try {
     const { type, department, year, startDate, endDate } = req.query;
     const userId = req.user.id;
@@ -29,15 +29,7 @@ router.get('/export', authenticateToken, requireRole('admin', 'manager', 'financ
       });
     }
 
-    if (userRole === 'manager' && department && department !== userDepartment) {
-      return res.status(403).json({
-        success: false,
-        data: null,
-        message: '主管只能导出本部门数据'
-      });
-    }
-
-    const exportDepartment = userRole === 'manager' ? userDepartment : department;
+    const exportDepartment = department;
 
     const workbook = new ExcelJS.Workbook();
     workbook.creator = '报销管理系统';
@@ -319,7 +311,7 @@ router.get('/export', authenticateToken, requireRole('admin', 'manager', 'financ
   }
 });
 
-router.get('/audit-logs', authenticateToken, requireRole('admin'), async (req, res) => {
+router.get('/audit-logs', authenticateToken, requireRole('admin', 'finance'), async (req, res) => {
   try {
     const { action, targetType, userId, startDate, endDate, page, pageSize } = req.query;
     const { limit, offset, currentPage } = pagination(page, pageSize);

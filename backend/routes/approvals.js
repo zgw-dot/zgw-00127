@@ -15,7 +15,7 @@ function getClientIp(req) {
   return req.ip || req.connection.remoteAddress || null;
 }
 
-router.get('/pending', authenticateToken, requireRole('manager', 'finance', 'admin'), async (req, res) => {
+router.get('/pending', authenticateToken, requireRole('manager', 'finance'), async (req, res) => {
   try {
     const { page, pageSize, startDate, endDate } = req.query;
     const approverId = req.user.id;

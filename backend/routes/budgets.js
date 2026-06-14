@@ -6,7 +6,7 @@ const { getAsync } = require('../config/database');
 
 const router = express.Router();
 
-router.get('/', authenticateToken, async (req, res) => {
+router.get('/', authenticateToken, requireRole('admin', 'finance'), async (req, res) => {
   try {
     const { department, year, page, pageSize } = req.query;
 
@@ -55,7 +55,7 @@ router.get('/', authenticateToken, async (req, res) => {
   }
 });
 
-router.get('/:id', authenticateToken, async (req, res) => {
+router.get('/:id', authenticateToken, requireRole('admin', 'finance'), async (req, res) => {
   try {
     const { id } = req.params;
 
@@ -98,7 +98,7 @@ router.get('/:id', authenticateToken, async (req, res) => {
   }
 });
 
-router.get('/:id/transactions', authenticateToken, async (req, res) => {
+router.get('/:id/transactions', authenticateToken, requireRole('admin', 'finance'), async (req, res) => {
   try {
     const { id } = req.params;
     const { page, pageSize } = req.query;
